@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://m3qfacjus7mp"]
+
+[ext_resource type="Script" uid="uid://c54uqorkgtb37" path="res://main_ui.gd" id="1_2ppmm"]
+[ext_resource type="Texture2D" uid="uid://d26auvfnvy61e" path="res://icon.svg" id="2_w37m7"]
+[ext_resource type="AudioStream" uid="uid://cv4pclt25tsag" path="res://Super Mario Bros. Theme Song.mp3" id="3_ktt6o"]
+[ext_resource type="AudioStream" uid="uid://doubkch4wmw3y" path="res://ButtonPlate Click (Minecraft Sound) - Sound Effect for editing.mp3" id="4_4uoxc"]
+
+[node name="MainUI" type="Control" unique_id=1453422929]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 36.0
+offset_top = -78.0
+offset_right = 36.0
+offset_bottom = -78.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_2ppmm")
+
+[node name="Panel" type="Panel" parent="." unique_id=464639663]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -133.0
+offset_top = -131.0
+offset_right = 267.0
+offset_bottom = 369.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel" unique_id=303972931]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -3.0
+offset_right = -3.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+
+[node name="TextureRect" type="TextureRect" parent="Panel/VBoxContainer" unique_id=199090660]
+custom_minimum_size = Vector2(0, 128)
+layout_mode = 2
+texture = ExtResource("2_w37m7")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Button" type="Button" parent="Panel/VBoxContainer" unique_id=917475567]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Click Me!"
+
+[node name="ProgressBar" type="ProgressBar" parent="Panel/VBoxContainer" unique_id=181728282]
+unique_name_in_owner = true
+layout_mode = 2
+value = 50.0
+
+[node name="BackgroundMusic" type="AudioStreamPlayer" parent="." unique_id=918161815]
+stream = ExtResource("3_ktt6o")
+autoplay = true
+
+[node name="ClickSound" type="AudioStreamPlayer" parent="." unique_id=232384087]
+stream = ExtResource("4_4uoxc")
+
+[node name="TargetSprite" type="Sprite2D" parent="." unique_id=1915980886]
+unique_name_in_owner = true
+position = Vector2(342, 248)
+texture = ExtResource("2_w37m7")
+
+[connection signal="pressed" from="Panel/VBoxContainer/Button" to="." method="_on_button_pressed"]
